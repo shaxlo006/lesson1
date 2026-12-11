@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Istanbul</title>
+    <title>Turkiya haqida</title>
     <style>
+        :root {
+            --purple-dark: #3d1666;
+            --purple: #6d28d9;
+            --ink: #241b2f;
+            --white: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,54 +20,191 @@
 
         body {
             min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #8ec5fc, #e0c3fc);
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(135deg, #f7f2ff 0%, #dbc7ff 100%);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            background: var(--purple-dark);
+            box-shadow: 0 4px 18px rgba(61, 22, 102, 0.25);
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            padding: 14px;
+        }
+
+        nav a {
+            min-width: 110px;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            color: var(--white);
+            text-align: center;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--white);
+            color: var(--purple-dark);
         }
 
         main {
-            width: min(900px, 100%);
+            min-height: calc(100vh - 132px);
+            display: grid;
+            place-items: center;
+            padding: 40px 20px;
+        }
+
+        .page {
+            display: none;
+            width: min(820px, 100%);
             overflow: hidden;
             text-align: center;
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 18px 40px rgba(55, 94, 151, 0.25);
+            background: var(--white);
+            border: 1px solid #ded0f4;
+            border-radius: 12px;
+            box-shadow: 0 16px 38px rgba(72, 35, 112, 0.18);
+        }
+
+        .page.active {
+            display: block;
         }
 
         h1 {
-            padding: 24px 20px;
-            color: #0d47a1;
-            background: #cfe8ff;
+            padding: 22px 20px;
+            color: var(--white);
+            background: var(--purple);
+            font-size: clamp(24px, 5vw, 38px);
         }
 
-        img {
+        .page img {
             display: block;
             width: 100%;
-            height: 420px;
+            height: 380px;
             object-fit: cover;
         }
 
-        p {
+        .page p {
             padding: 24px;
-            color: #4a4a4a;
+            color: #51465d;
             font-size: 18px;
             line-height: 1.7;
+        }
+
+        footer {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 16px;
+            color: var(--white);
+            background: var(--purple-dark);
+        }
+
+        footer a {
+            color: var(--white);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 24px 14px;
+            }
+
+            nav,
+            nav a {
+                width: 100%;
+            }
+
+            nav a {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .page img {
+                height: 260px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 8px;
+            }
         }
     </style>
 </head>
 <body>
+    <header>
+        <nav aria-label="Asosiy menyu">
+            <a href="#home" class="active" id="home-link">Home</a>
+            <a href="#about" id="about-link">About</a>
+        </nav>
+    </header>
+
     <main>
-        <h1>Istanbul</h1>
-        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200"
-             alt="Istanbul shahri">
-        <p>
-            Istanbul — Turkiyaning eng katta shahri va dunyoning go'zal diqqatga sazovor
-            joylaridan biri. U Bosfor bo'g'ozi bo'yida joylashgan bo'lib, Yevropa va
-            Osiyoni birlashtiradi. Shayx Zayd masjidi, Ayo Sofiya, Bosfor ko'prigi va
-            tarixiy bozorlar shaharning asosiy ma'lumot markazlari hisoblanadi.
-        </p>
+        <section class="page active" id="home">
+            <h1>Turkiya</h1>
+            <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa"
+                 alt="Turkiyaning go'zal manzarasi">
+            <p>
+                Turkiya - Yevropa va Osiyo oralig'ida joylashgan boy tarix, madaniyat
+                va tabiiy go'zallikka ega davlat. Qadimiy shaharlar, Kapadokiya,
+                marmarlar, zamonaviy Istanbul va O'rta Yer dengizi qirg'oqlari
+                sayyohlar uchun unutilmas taassurotlar yaratadi.
+            </p>
+        </section>
+
+        <section class="page" id="about">
+            <h1>Turkiya haqida</h1>
+            <img src="https://images.unsplash.com/photo-1544986581-efac024faf62"
+                 alt="Turkiya bo'ylab sayohat">
+            <p>
+                Turkiya O'rta Yer dengizi, Qora dengiz, Egey dengizi va Marmar dengizi
+                bilan o'ralgan mamlakat. Uning poytaxti Anqara, eng katta shahri esa
+                Istanbul hisoblanadi. Turkiya oshxonasi, tarixiy masjidlar, bozorlar,
+                muzeylar va turli hududlardagi tabiiy manzaralar bilan mashhur.
+            </p>
+        </section>
     </main>
+
+    <footer>
+        <a href="https://instagram.com/utepova_06" target="_blank" rel="noopener noreferrer">Instagram: utepova_06</a>
+        <a href="https://t.me/utepova_06" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </footer>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const links = document.querySelectorAll('nav a');
+
+        function showPage() {
+            const target = window.location.hash === '#about' ? 'about' : 'home';
+
+            pages.forEach(page => {
+                page.classList.toggle('active', page.id === target);
+            });
+
+            links.forEach(link => {
+                link.classList.toggle('active', link.id === target + '-link');
+            });
+        }
+
+        window.addEventListener('hashchange', showPage);
+        showPage();
+    </script>
 </body>
 </html>
