@@ -1,19 +1,133 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mahsulot qo'shish</title>
+    <style>
+        :root {
+            --navy: #10233f;
+            --blue: #1c64d8;
+            --sky: #edf4ff;
+            --text: #1d2a44;
+            --muted: #667085;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background:
+                linear-gradient(135deg, rgba(16, 35, 63, 0.92), rgba(28, 100, 216, 0.78)),
+                url('https://images.unsplash.com/photo-1527838832700-5059252407fa') center/cover;
+        }
+
+        .card {
+            width: min(480px, 100%);
+            padding: 34px;
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 24px 60px rgba(9, 24, 48, 0.28);
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--blue);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        h1 { margin: 0 0 8px; color: var(--navy); }
+        .subtitle { margin: 0 0 24px; color: var(--muted); }
+
+        .error {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            color: #9e2a2a;
+            background: #fff0f0;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        input, textarea {
+            width: 100%;
+            border: 1px solid #d6deea;
+            border-radius: 11px;
+            padding: 13px 14px;
+            color: var(--text);
+            background: var(--white);
+            font: inherit;
+            outline: none;
+            transition: 0.15s ease;
+        }
+
+        textarea { min-height: 110px; resize: vertical; }
+
+        input:focus, textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(28, 100, 216, 0.11);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 11px;
+            padding: 14px;
+            color: var(--white);
+            background: var(--blue);
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(28, 100, 216, 0.24);
+        }
+
+        button:hover { background: #1558b8; }
+
+        @media (max-width: 520px) {
+            body { padding: 14px; }
+            .card { padding: 24px 20px; }
+        }
+    </style>
 </head>
 <body>
-    <form method="POST" action="/add_product">
+    <section class="card">
+        <a class="back" href="/">← Bosh sahifa</a>
+        <h1>Yangi mahsulot</h1>
+        <p class="subtitle">Sayohat paketining ma'lumotlarini kiriting.</p>
 
-        <input type="text" name="name" placeholder="Tovar nomi">
-        <input type="number" name="price" placeholder="Tovar narxi">
-        <input type="text" name="info" placeholder="Tovar haqida ma'lumot">
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
 
-        <button type="submit">Qo'shish</button>
-    </form>
+        <form method="POST" action="/add_product">
+            <label for="name">Mahsulot nomi</label>
+            <input id="name" type="text" name="name" placeholder="Masalan: Istanbul sayohati" required>
+
+            <label for="price">Narxi (USD)</label>
+            <input id="price" type="number" name="price" placeholder="1200" min="0" required>
+
+            <label for="info">Ma'lumot</label>
+            <textarea id="info" name="info" placeholder="Paket haqida qisqacha ma'lumot" required></textarea>
+
+            <button type="submit">Mahsulotni qo'shish</button>
+        </form>
+    </section>
 </body>
 </html>
